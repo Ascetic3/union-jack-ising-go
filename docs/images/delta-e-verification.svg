@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="500" viewBox="0 0 1080 500" role="img" aria-labelledby="title desc">
+  <title id="title">Independent verification of the local energy change</title>
+  <desc id="desc">The local delta E used by Metropolis is compared with the difference between full Hamiltonian energies before and after one spin flip.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="11" markerHeight="11" refX="9" refY="5.5" orient="auto">
+      <path d="M0 0L11 5.5L0 11Z" fill="#43565f"/>
+    </marker>
+    <style>
+      .bg { fill: #eef4f1; }
+      .panel { fill: #fff; stroke: #24343c; stroke-width: 2; }
+      .box { fill: #fffdf8; stroke: #708087; stroke-width: 2; }
+      .local { fill: #eaf4f7; stroke: #176d83; stroke-width: 3; }
+      .exact { fill: #fff0ec; stroke: #c74a37; stroke-width: 3; }
+      .pass { fill: #e7f4e9; stroke: #33844a; stroke-width: 3; }
+      .arrow { fill: none; stroke: #43565f; stroke-width: 3; marker-end: url(#arrow); }
+      .title { font: 700 32px 'Segoe UI', sans-serif; fill: #18262c; }
+      .subtitle { font: 18px 'Segoe UI', sans-serif; fill: #52636b; }
+      .heading { font: 700 20px 'Segoe UI', sans-serif; fill: #18262c; text-anchor: middle; }
+      .text { font: 17px 'Segoe UI', sans-serif; fill: #43565f; text-anchor: middle; }
+      .formula { font: 600 18px 'Cascadia Mono', monospace; fill: #18262c; text-anchor: middle; }
+      .pass-text { font: 700 21px 'Segoe UI', sans-serif; fill: #246b39; text-anchor: middle; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1080" height="500"/>
+  <rect class="panel" x="24" y="22" width="1032" height="456" rx="22"/>
+  <text class="title" x="54" y="72">Metropolis ΔE is checked against the full Hamiltonian</text>
+  <text class="subtitle" x="54" y="104">The production local calculation and the reference energy difference follow independent code paths.</text>
+
+  <rect class="box" x="54" y="164" width="180" height="150" rx="16"/>
+  <text class="heading" x="144" y="204">Spin state</text>
+  <text class="formula" x="144" y="242">Sᵢ = ±1</text>
+  <text class="text" x="144" y="276">fixed lattice, J1…J6, h</text>
+
+  <path class="arrow" d="M234 239H292"/>
+  <rect class="local" x="292" y="142" width="260" height="194" rx="16"/>
+  <text class="heading" x="422" y="184">Production path</text>
+  <text class="formula" x="422" y="225">ΔE_local</text>
+  <text class="text" x="422" y="263">sum only Hamiltonian terms</text>
+  <text class="text" x="422" y="289">incident on the flipped spin</text>
+
+  <path class="arrow" d="M234 274C260 274 266 390 292 390"/>
+  <rect class="exact" x="292" y="354" width="410" height="96" rx="16"/>
+  <text class="heading" x="497" y="391">Reference path</text>
+  <text class="formula" x="497" y="422">ΔE_exact = E_after − E_before</text>
+
+  <path class="arrow" d="M552 239H746"/>
+  <path class="arrow" d="M702 402C742 402 720 284 746 284"/>
+  <rect class="pass" x="746" y="174" width="280" height="142" rx="16"/>
+  <text class="heading" x="886" y="213">Consistency test</text>
+  <text class="formula" x="886" y="250">|ΔE_local − ΔE_exact|</text>
+  <text class="pass-text" x="886" y="286">≤ 1 × 10⁻¹⁰</text>
+
+  <text class="subtitle" x="54" y="466">Random L=4 and L=8 lattices, every site class, both flip directions, h=0 and h≠0.</text>
+</svg>

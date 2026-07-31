@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
+  <title id="title">Generalized Union Jack interaction neighborhood</title>
+  <desc id="desc">A central spin connected to eight neighbors. Four axial bonds use J1 through J4 and alternating diagonal bonds use J5 and J6.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f6f1e7; }
+      .panel { fill: #fffdf8; stroke: #24343c; stroke-width: 2; }
+      .grid { stroke: #d7cec0; stroke-width: 2; stroke-dasharray: 8 9; }
+      .bond { fill: none; stroke-linecap: round; stroke-width: 8; }
+      .j1 { stroke: #d84a3a; }
+      .j2 { stroke: #e18b26; }
+      .j3 { stroke: #2d8b72; }
+      .j4 { stroke: #3478a8; }
+      .j5 { stroke: #8c5a9e; }
+      .j6 { stroke: #5162b3; }
+      .node-main { fill: #165d73; stroke: #0d3440; stroke-width: 5; }
+      .node-neighbor { fill: #e85d4a; stroke: #8f2f23; stroke-width: 4; }
+      .label-box { fill: #fffdf8; stroke-width: 2; rx: 8; }
+      .title { font: 700 32px 'Segoe UI', sans-serif; fill: #18262c; }
+      .subtitle { font: 18px 'Segoe UI', sans-serif; fill: #52636b; }
+      .label { font: 700 21px 'Segoe UI', sans-serif; text-anchor: middle; dominant-baseline: middle; }
+      .spin { font: 700 24px 'Segoe UI', sans-serif; fill: white; text-anchor: middle; dominant-baseline: middle; }
+      .note { font: 17px 'Segoe UI', sans-serif; fill: #52636b; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="960" height="620"/>
+  <rect class="panel" x="26" y="24" width="908" height="572" rx="22"/>
+  <text class="title" x="60" y="76">Generalized Union Jack interaction neighborhood</text>
+  <text class="subtitle" x="60" y="108">Six exchange parameters are assigned by bond direction in a periodic 2x2 site pattern.</text>
+
+  <g aria-label="periodic guide grid">
+    <path class="grid" d="M240 155V505 M480 155V505 M720 155V505"/>
+    <path class="grid" d="M240 155H720 M240 330H720 M240 505H720"/>
+  </g>
+
+  <g aria-label="diagonal bonds">
+    <path class="bond j6" d="M480 330L240 155"/>
+    <path class="bond j5" d="M480 330L720 155"/>
+    <path class="bond j5" d="M480 330L240 505"/>
+    <path class="bond j6" d="M480 330L720 505"/>
+  </g>
+  <g aria-label="axial bonds">
+    <path class="bond j1" d="M480 330L480 155"/>
+    <path class="bond j2" d="M480 330L720 330"/>
+    <path class="bond j3" d="M480 330L480 505"/>
+    <path class="bond j4" d="M480 330L240 330"/>
+  </g>
+
+  <g aria-label="spins">
+    <circle class="node-main" cx="480" cy="330" r="39"/>
+    <text class="spin" x="480" y="331">Sᵢ</text>
+    <circle class="node-neighbor" cx="240" cy="155" r="25"/>
+    <circle class="node-neighbor" cx="480" cy="155" r="25"/>
+    <circle class="node-neighbor" cx="720" cy="155" r="25"/>
+    <circle class="node-neighbor" cx="240" cy="330" r="25"/>
+    <circle class="node-neighbor" cx="720" cy="330" r="25"/>
+    <circle class="node-neighbor" cx="240" cy="505" r="25"/>
+    <circle class="node-neighbor" cx="480" cy="505" r="25"/>
+    <circle class="node-neighbor" cx="720" cy="505" r="25"/>
+  </g>
+
+  <g aria-label="coupling labels">
+    <rect class="label-box j1" x="500" y="212" width="54" height="38"/>
+    <text class="label" fill="#b5382b" x="527" y="232">J1</text>
+    <rect class="label-box j2" x="588" y="304" width="54" height="38"/>
+    <text class="label" fill="#b56816" x="615" y="324">J2</text>
+    <rect class="label-box j3" x="500" y="410" width="54" height="38"/>
+    <text class="label" fill="#216a57" x="527" y="430">J3</text>
+    <rect class="label-box j4" x="318" y="304" width="54" height="38"/>
+    <text class="label" fill="#285d82" x="345" y="324">J4</text>
+    <rect class="label-box j5" x="609" y="214" width="54" height="38"/>
+    <text class="label" fill="#70457f" x="636" y="234">J5</text>
+    <rect class="label-box j6" x="298" y="214" width="54" height="38"/>
+    <text class="label" fill="#3f4d91" x="325" y="234">J6</text>
+  </g>
+
+  <text class="note" x="60" y="565">Opposite diagonal bonds share J5 or J6. Periodic boundaries continue this neighborhood across every edge.</text>
+</svg>
