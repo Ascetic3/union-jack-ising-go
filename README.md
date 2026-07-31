@@ -36,7 +36,16 @@ The code uses dimensionless units with the Boltzmann constant set to one. Energi
 
 ![Union Jack interaction neighborhood with J1 through J6](docs/images/union-jack-lattice.svg)
 
-The lattice repeats a `2x2` site-class pattern. Four axial bonds use `J1...J4`; the alternating diagonal bonds use `J5` and `J6`. The exact mapping is implemented by [`siteClass`](ising/ising.go) and [`couplingsForSite`](ising/ising.go), while [`calcParameters`](ising/ising.go) evaluates the unique Hamiltonian terms.
+The diagram is a `4x4` crop of the repeating `2x2` site-class pattern. It draws only the unique right, down, down-right (`dr`), and down-left (`dl`) terms written by [`calcParameters`](ising/ising.go); incoming `up`, `left`, `ur`, and `ul` views are not duplicated. The mapping from [`siteClass`](ising/ising.go) and [`couplingsForSite`](ising/ising.go) is:
+
+| Source class | Coordinate parity | `right` | `down` | `dr` | `dl` |
+| --- | --- | --- | --- | --- | --- |
+| `C0` | even `x`, even `y` | `J2` | `J3` | `J6` | `J5` |
+| `C1` | odd `x`, even `y` | `J4` | `J1` | none | none |
+| `C2` | even `x`, odd `y` | `J2` | `J1` | `J5` | `J6` |
+| `C3` | odd `x`, odd `y` | `J4` | `J1` | none | none |
+
+The same class and bond pattern repeats in both directions under periodic boundary conditions.
 
 ## Metropolis algorithm
 
@@ -72,7 +81,7 @@ The fixed-seed verification performs 1,280 random comparisons with a tolerance o
 
 Additional tests confirm that:
 
-- the same seed reproduces physical CSV and PNG artifacts byte for byte;
+- repeated runs with the same seed produce byte-identical physical CSV and PNG artifacts in the same test build environment;
 - a different seed changes at least one physical artifact;
 - per-copy seeds are deterministic and distinct;
 - generated CSV schemas match their documented column counts;
@@ -89,7 +98,7 @@ go test -count=1 ./...
 
 The CLI accepts an explicit base seed. For calculation point `p`, the code derives a point seed deterministically; for copy `k`, it derives another deterministic seed and creates a separate `rand.Rand` instance inside that copy's goroutine. This design makes scheduling irrelevant to the generated stream for each copy while keeping copy streams distinct.
 
-The fixed demo uses seed `20260731`. Reusing the same input, seed, Go implementation, and platform-compatible Go version reproduces `output.csv`, `result.csv`, and the lattice PNG files tested by the project. Run metadata also records the seed, temperatures, model parameters, step counts, Go version, and sanitized CLI paths.
+The fixed demo uses seed `20260731`. The test suite verifies that repeated runs with the same input and seed produce byte-identical `output.csv`, `result.csv`, and lattice PNG files within the same test build environment. Byte identity is not guaranteed across different Go versions, CPU architectures, operating systems, or other platforms. Run metadata records the seed, temperatures, model parameters, step counts, Go version, and sanitized CLI paths so that the execution context can be inspected.
 
 ## Quick start
 
@@ -183,7 +192,16 @@ The tracked demo file is [`configs/demo-input.csv`](configs/demo-input.csv). One
 | `T` | Temperature in the dimensionless unit system. |
 | `aSteps` | Number of thermalization sweeps. |
 | `mSteps` | Number of measurement sweeps. |
-| `save` | If nonzero, continue from the current lattice state; if zero, reset to the all-`+1` state before this point. |
+| `save` | Continuation/reset flag used only when the current `Simulator` can be reused; see the lifecycle below. |
+
+### Simulator lifecycle and `save`
+
+- The first calculation point creates a new `Simulator`.
+- A change in `L` or `copies` also creates a new `Simulator`.
+- Every new `Simulator` starts with all spins set to `+1`, regardless of `save`.
+- Therefore, `save` affects only a following point whose `L` and `copies` match the current simulator.
+- With unchanged `L` and `copies`, `save != 0` continues from the current lattice configuration.
+- With unchanged `L` and `copies`, `save == 0` calls `ResetFerromagnetic` before the point is simulated.
 
 ## Project structure
 

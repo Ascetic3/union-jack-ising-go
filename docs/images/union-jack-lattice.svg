@@ -1,79 +1,142 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="620" viewBox="0 0 960 620" role="img" aria-labelledby="title desc">
-  <title id="title">Generalized Union Jack interaction neighborhood</title>
-  <desc id="desc">A central spin connected to eight neighbors. Four axial bonds use J1 through J4 and alternating diagonal bonds use J5 and J6.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800" role="img" aria-labelledby="title desc">
+  <title id="title">Unique Union Jack bonds in a repeating four-by-four lattice crop</title>
+  <desc id="desc">A four-by-four node crop showing the periodic two-by-two site-class pattern and only the right, down, down-right, and down-left bonds written by the full energy calculation.</desc>
   <defs>
     <style>
-      .bg { fill: #f6f1e7; }
+      .background { fill: #f6f1e7; }
       .panel { fill: #fffdf8; stroke: #24343c; stroke-width: 2; }
-      .grid { stroke: #d7cec0; stroke-width: 2; stroke-dasharray: 8 9; }
-      .bond { fill: none; stroke-linecap: round; stroke-width: 8; }
+      .cell-a { fill: #edf4f2; stroke: #9cafaa; stroke-width: 2; stroke-dasharray: 8 7; }
+      .cell-b { fill: #f3efe7; stroke: #b7a995; stroke-width: 2; stroke-dasharray: 8 7; }
+      .bond { fill: none; stroke-linecap: round; stroke-width: 7; }
       .j1 { stroke: #d84a3a; }
       .j2 { stroke: #e18b26; }
       .j3 { stroke: #2d8b72; }
       .j4 { stroke: #3478a8; }
       .j5 { stroke: #8c5a9e; }
       .j6 { stroke: #5162b3; }
-      .node-main { fill: #165d73; stroke: #0d3440; stroke-width: 5; }
-      .node-neighbor { fill: #e85d4a; stroke: #8f2f23; stroke-width: 4; }
-      .label-box { fill: #fffdf8; stroke-width: 2; rx: 8; }
-      .title { font: 700 32px 'Segoe UI', sans-serif; fill: #18262c; }
+      .c0 { fill: #165d73; stroke: #0d3440; }
+      .c1 { fill: #d47730; stroke: #834514; }
+      .c2 { fill: #2d8b72; stroke: #195442; }
+      .c3 { fill: #8c5a9e; stroke: #563564; }
+      .node { stroke-width: 4; }
+      .title { font: 700 31px 'Segoe UI', sans-serif; fill: #18262c; }
       .subtitle { font: 18px 'Segoe UI', sans-serif; fill: #52636b; }
-      .label { font: 700 21px 'Segoe UI', sans-serif; text-anchor: middle; dominant-baseline: middle; }
-      .spin { font: 700 24px 'Segoe UI', sans-serif; fill: white; text-anchor: middle; dominant-baseline: middle; }
-      .note { font: 17px 'Segoe UI', sans-serif; fill: #52636b; }
+      .cell-label { font: 600 15px 'Segoe UI', sans-serif; fill: #6c7b80; }
+      .node-text { font: 700 17px 'Segoe UI', sans-serif; fill: white; text-anchor: middle; dominant-baseline: middle; }
+      .legend-title { font: 700 21px 'Segoe UI', sans-serif; fill: #18262c; }
+      .legend { font: 17px 'Segoe UI', sans-serif; fill: #43565f; }
+      .legend-strong { font: 700 17px 'Segoe UI', sans-serif; fill: #24343c; }
+      .note { font: 16px 'Segoe UI', sans-serif; fill: #52636b; }
     </style>
   </defs>
 
-  <rect class="bg" width="960" height="620"/>
-  <rect class="panel" x="26" y="24" width="908" height="572" rx="22"/>
-  <text class="title" x="60" y="76">Generalized Union Jack interaction neighborhood</text>
-  <text class="subtitle" x="60" y="108">Six exchange parameters are assigned by bond direction in a periodic 2x2 site pattern.</text>
+  <rect class="background" width="1200" height="800"/>
+  <rect class="panel" x="22" y="20" width="1156" height="760" rx="22"/>
+  <text class="title" x="52" y="67">Union Jack bonds used by the full energy calculation</text>
+  <text class="subtitle" x="52" y="99">A 4 x 4 crop of the repeating 2 x 2 site-class pattern; every visible bond is drawn once.</text>
 
-  <g aria-label="periodic guide grid">
-    <path class="grid" d="M240 155V505 M480 155V505 M720 155V505"/>
-    <path class="grid" d="M240 155H720 M240 330H720 M240 505H720"/>
+  <g aria-label="repeating two-by-two site-class cells">
+    <rect class="cell-a" x="105" y="125" width="290" height="245" rx="14"/>
+    <rect class="cell-b" x="465" y="125" width="290" height="245" rx="14"/>
+    <rect class="cell-b" x="105" y="405" width="290" height="245" rx="14"/>
+    <rect class="cell-a" x="465" y="405" width="290" height="245" rx="14"/>
+    <text class="cell-label" x="120" y="149">2 x 2 class cell</text>
+    <text class="cell-label" x="480" y="149">repeat in x</text>
+    <text class="cell-label" x="120" y="429">repeat in y</text>
+    <text class="cell-label" x="480" y="429">repeat in x and y</text>
   </g>
 
-  <g aria-label="diagonal bonds">
-    <path class="bond j6" d="M480 330L240 155"/>
-    <path class="bond j5" d="M480 330L720 155"/>
-    <path class="bond j5" d="M480 330L240 505"/>
-    <path class="bond j6" d="M480 330L720 505"/>
-  </g>
-  <g aria-label="axial bonds">
-    <path class="bond j1" d="M480 330L480 155"/>
-    <path class="bond j2" d="M480 330L720 330"/>
-    <path class="bond j3" d="M480 330L480 505"/>
-    <path class="bond j4" d="M480 330L240 330"/>
+  <!-- Diagonal bonds written as down-right or down-left by C0 and C2 only. -->
+  <g aria-label="unique diagonal bonds">
+    <line class="bond j6" x1="155" y1="185" x2="335" y2="325"/>
+    <line class="bond j5" x1="515" y1="185" x2="335" y2="325"/>
+    <line class="bond j6" x1="515" y1="185" x2="695" y2="325"/>
+
+    <line class="bond j5" x1="155" y1="325" x2="335" y2="465"/>
+    <line class="bond j6" x1="515" y1="325" x2="335" y2="465"/>
+    <line class="bond j5" x1="515" y1="325" x2="695" y2="465"/>
+
+    <line class="bond j6" x1="155" y1="465" x2="335" y2="605"/>
+    <line class="bond j5" x1="515" y1="465" x2="335" y2="605"/>
+    <line class="bond j6" x1="515" y1="465" x2="695" y2="605"/>
   </g>
 
-  <g aria-label="spins">
-    <circle class="node-main" cx="480" cy="330" r="39"/>
-    <text class="spin" x="480" y="331">Sᵢ</text>
-    <circle class="node-neighbor" cx="240" cy="155" r="25"/>
-    <circle class="node-neighbor" cx="480" cy="155" r="25"/>
-    <circle class="node-neighbor" cx="720" cy="155" r="25"/>
-    <circle class="node-neighbor" cx="240" cy="330" r="25"/>
-    <circle class="node-neighbor" cx="720" cy="330" r="25"/>
-    <circle class="node-neighbor" cx="240" cy="505" r="25"/>
-    <circle class="node-neighbor" cx="480" cy="505" r="25"/>
-    <circle class="node-neighbor" cx="720" cy="505" r="25"/>
+  <!-- Horizontal right bonds: even source x uses J2; odd source x uses J4. -->
+  <g aria-label="unique horizontal bonds">
+    <line class="bond j2" x1="155" y1="185" x2="335" y2="185"/>
+    <line class="bond j4" x1="335" y1="185" x2="515" y2="185"/>
+    <line class="bond j2" x1="515" y1="185" x2="695" y2="185"/>
+    <line class="bond j2" x1="155" y1="325" x2="335" y2="325"/>
+    <line class="bond j4" x1="335" y1="325" x2="515" y2="325"/>
+    <line class="bond j2" x1="515" y1="325" x2="695" y2="325"/>
+    <line class="bond j2" x1="155" y1="465" x2="335" y2="465"/>
+    <line class="bond j4" x1="335" y1="465" x2="515" y2="465"/>
+    <line class="bond j2" x1="515" y1="465" x2="695" y2="465"/>
+    <line class="bond j2" x1="155" y1="605" x2="335" y2="605"/>
+    <line class="bond j4" x1="335" y1="605" x2="515" y2="605"/>
+    <line class="bond j2" x1="515" y1="605" x2="695" y2="605"/>
   </g>
 
-  <g aria-label="coupling labels">
-    <rect class="label-box j1" x="500" y="212" width="54" height="38"/>
-    <text class="label" fill="#b5382b" x="527" y="232">J1</text>
-    <rect class="label-box j2" x="588" y="304" width="54" height="38"/>
-    <text class="label" fill="#b56816" x="615" y="324">J2</text>
-    <rect class="label-box j3" x="500" y="410" width="54" height="38"/>
-    <text class="label" fill="#216a57" x="527" y="430">J3</text>
-    <rect class="label-box j4" x="318" y="304" width="54" height="38"/>
-    <text class="label" fill="#285d82" x="345" y="324">J4</text>
-    <rect class="label-box j5" x="609" y="214" width="54" height="38"/>
-    <text class="label" fill="#70457f" x="636" y="234">J5</text>
-    <rect class="label-box j6" x="298" y="214" width="54" height="38"/>
-    <text class="label" fill="#3f4d91" x="325" y="234">J6</text>
+  <!-- Vertical down bonds follow the source site class. -->
+  <g aria-label="unique vertical bonds">
+    <line class="bond j3" x1="155" y1="185" x2="155" y2="325"/>
+    <line class="bond j1" x1="335" y1="185" x2="335" y2="325"/>
+    <line class="bond j3" x1="515" y1="185" x2="515" y2="325"/>
+    <line class="bond j1" x1="695" y1="185" x2="695" y2="325"/>
+
+    <line class="bond j1" x1="155" y1="325" x2="155" y2="465"/>
+    <line class="bond j1" x1="335" y1="325" x2="335" y2="465"/>
+    <line class="bond j1" x1="515" y1="325" x2="515" y2="465"/>
+    <line class="bond j1" x1="695" y1="325" x2="695" y2="465"/>
+
+    <line class="bond j3" x1="155" y1="465" x2="155" y2="605"/>
+    <line class="bond j1" x1="335" y1="465" x2="335" y2="605"/>
+    <line class="bond j3" x1="515" y1="465" x2="515" y2="605"/>
+    <line class="bond j1" x1="695" y1="465" x2="695" y2="605"/>
   </g>
 
-  <text class="note" x="60" y="565">Opposite diagonal bonds share J5 or J6. Periodic boundaries continue this neighborhood across every edge.</text>
+  <g aria-label="four repeating site classes">
+    <!-- Row y=0: C0, C1, C0, C1. -->
+    <circle class="node c0" cx="155" cy="185" r="27"/><text class="node-text" x="155" y="186">C0</text>
+    <rect class="node c1" x="308" y="158" width="54" height="54" rx="8"/><text class="node-text" x="335" y="186">C1</text>
+    <circle class="node c0" cx="515" cy="185" r="27"/><text class="node-text" x="515" y="186">C0</text>
+    <rect class="node c1" x="668" y="158" width="54" height="54" rx="8"/><text class="node-text" x="695" y="186">C1</text>
+
+    <!-- Row y=1: C2, C3, C2, C3. -->
+    <polygon class="node c2" points="155,294 186,325 155,356 124,325"/><text class="node-text" x="155" y="326">C2</text>
+    <polygon class="node c3" points="335,294 362,309 362,341 335,356 308,341 308,309"/><text class="node-text" x="335" y="326">C3</text>
+    <polygon class="node c2" points="515,294 546,325 515,356 484,325"/><text class="node-text" x="515" y="326">C2</text>
+    <polygon class="node c3" points="695,294 722,309 722,341 695,356 668,341 668,309"/><text class="node-text" x="695" y="326">C3</text>
+
+    <!-- The same two rows repeat in y. -->
+    <circle class="node c0" cx="155" cy="465" r="27"/><text class="node-text" x="155" y="466">C0</text>
+    <rect class="node c1" x="308" y="438" width="54" height="54" rx="8"/><text class="node-text" x="335" y="466">C1</text>
+    <circle class="node c0" cx="515" cy="465" r="27"/><text class="node-text" x="515" y="466">C0</text>
+    <rect class="node c1" x="668" y="438" width="54" height="54" rx="8"/><text class="node-text" x="695" y="466">C1</text>
+    <polygon class="node c2" points="155,574 186,605 155,636 124,605"/><text class="node-text" x="155" y="606">C2</text>
+    <polygon class="node c3" points="335,574 362,589 362,621 335,636 308,621 308,589"/><text class="node-text" x="335" y="606">C3</text>
+    <polygon class="node c2" points="515,574 546,605 515,636 484,605"/><text class="node-text" x="515" y="606">C2</text>
+    <polygon class="node c3" points="695,574 722,589 722,621 695,636 668,621 668,589"/><text class="node-text" x="695" y="606">C3</text>
+  </g>
+
+  <g aria-label="legend">
+    <text class="legend-title" x="820" y="155">Site classes</text>
+    <circle class="node c0" cx="840" cy="190" r="16"/><text class="legend" x="870" y="196">C0: even x, even y</text>
+    <rect class="node c1" x="824" y="215" width="32" height="32" rx="6"/><text class="legend" x="870" y="238">C1: odd x, even y</text>
+    <polygon class="node c2" points="840,260 858,278 840,296 822,278"/><text class="legend" x="870" y="284">C2: even x, odd y</text>
+    <polygon class="node c3" points="840,307 856,316 856,334 840,343 824,334 824,316"/><text class="legend" x="870" y="331">C3: odd x, odd y</text>
+
+    <text class="legend-title" x="820" y="390">Unique bond colors</text>
+    <line class="bond j1" x1="822" y1="425" x2="862" y2="425"/><text class="legend" x="878" y="431">J1: vertical</text>
+    <line class="bond j2" x1="822" y1="463" x2="862" y2="463"/><text class="legend" x="878" y="469">J2: horizontal</text>
+    <line class="bond j3" x1="822" y1="501" x2="862" y2="501"/><text class="legend" x="878" y="507">J3: vertical from C0</text>
+    <line class="bond j4" x1="822" y1="539" x2="862" y2="539"/><text class="legend" x="878" y="545">J4: horizontal from C1/C3</text>
+    <line class="bond j5" x1="822" y1="577" x2="862" y2="577"/><text class="legend" x="878" y="583">J5: C0 dl / C2 dr</text>
+    <line class="bond j6" x1="822" y1="615" x2="862" y2="615"/><text class="legend" x="878" y="621">J6: C0 dr / C2 dl</text>
+  </g>
+
+  <rect x="70" y="690" width="1060" height="60" rx="12" fill="#edf2ef" stroke="#9cafaa" stroke-width="2"/>
+  <text class="legend-strong" x="90" y="716">Full-energy convention:</text>
+  <text class="note" x="270" y="716">only right, down, down-right (dr), and down-left (dl) terms are written.</text>
+  <text class="note" x="90" y="740">No up, left, up-right, or up-left bond is drawn separately; the 2 x 2 class pattern repeats with periodic boundaries.</text>
 </svg>
