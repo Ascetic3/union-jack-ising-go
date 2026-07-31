@@ -1,5 +1,7 @@
 # Generalized Union Jack Ising Model in Go
 
+[![CI](https://github.com/Ascetic3/union-jack-ising-go/actions/workflows/ci.yml/badge.svg)](https://github.com/Ascetic3/union-jack-ising-go/actions/workflows/ci.yml)
+
 A reproducible Monte Carlo simulator for a two-dimensional generalized Union Jack Ising model with six configurable exchange interactions. The public v0.1 workflow focuses on a compact, inspectable Metropolis implementation, deterministic random-number streams, isolated outputs, and numerical checks that connect the production local energy change to the full Hamiltonian.
 
 ## Demo preview
